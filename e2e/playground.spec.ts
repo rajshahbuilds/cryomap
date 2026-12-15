@@ -340,3 +340,56 @@ test("demo custom parts share named pins, wire independently, move, and undo def
     page.getByRole("button", { name: "SPI2", exact: true }),
   ).toHaveCount(0);
 });
+
+test("diagram dark mode recolors the drawing and persists across a reload", async ({
+  page,
+}) => {
+  await page.goto("/playground");
+
+  const toggle = page.getByRole("button", { name: "Dark diagram" });
+  const canvas = page.locator("svg[data-diagram-theme]");
+  const paper = canvas.locator(":scope > [data-canvas-bg]");
+  const header = page.getByRole("banner");
+  const headerColor = await header.evaluate(
+    (el) => getComputedStyle(el).backgroundColor,
+  );
+  await expect(paper).toHaveCSS("fill", "rgb(255, 255, 255)");
+
+  await page.getByRole("button", { name: "+ Add stage" }).click();
+  await page.getByRole("button", { name: "+ Add line" }).click();
+  const port = canvas.locator('[data-component-type="input_port"] polygon');
+  const label = canvas.getByText("Line 1", { exact: true });
+  await expect(port).toHaveCSS("stroke", "rgb(26, 29, 39)");
+
+  const stageColor = page.getByLabel("Stage color");
+  await stageColor.fill("#102a82");
+  const band = canvas
+    .getByTestId("stage-bands")
+    .locator("rect[data-canvas-bg]");
+  const bandRgb = () =>
+    band.evaluate((el) => {
+      const ctx = document.createElement("canvas").getContext("2d")!;
+      ctx.fillStyle = getComputedStyle(el).fill;
+      ctx.fillRect(0, 0, 1, 1);
+      return Array.from(ctx.getImageData(0, 0, 1, 1).data).slice(0, 3);
+    });
+  await expect.poll(bandRgb).toEqual([198, 204, 225]);
+
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await expect(paper).toHaveCSS("fill", "rgb(26, 34, 48)");
+  await expect(port).toHaveCSS("stroke", "rgb(237, 242, 250)");
+  await expect(label).toHaveCSS("stroke", "rgb(26, 34, 48)");
+  await expect(header).toHaveCSS("background-color", headerColor);
+  await expect.poll(bandRgb).toEqual([24, 35, 61]);
+  await expect(stageColor).toHaveValue("#102a82");
+
+  await toggle.click();
+  await expect.poll(bandRgb).toEqual([198, 204, 225]);
+  await expect(stageColor).toHaveValue("#102a82");
+
+  await toggle.click();
+  await page.reload();
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await expect(paper).toHaveCSS("fill", "rgb(26, 34, 48)");
+});

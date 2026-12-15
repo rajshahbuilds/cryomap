@@ -1,3 +1,4 @@
+import { diagramPalette } from "@/lib/diagram/palette";
 import { describe, it, expect } from "vitest";
 import { renderWithProviders, screen } from "./render";
 import { BUILT_IN_COMPONENT_TYPES } from "@/lib/types";
@@ -79,7 +80,9 @@ describe("ComponentSymbol built-in glyphs", () => {
     // The "Fridge Port" caption still renders, but there's no in-tag line-name
     // glyph (the snowflake stands in instead).
     expect(screen.getByText("Fridge Port")).toBeInTheDocument();
-    expect(container.querySelector('text[fill="#1a1d27"]')).toBeNull();
+    expect(
+      container.querySelector(`text[fill="${diagramPalette.ink}"]`),
+    ).toBeNull();
   });
 
   it("captions with the library label and the value", () => {
@@ -151,7 +154,7 @@ describe("ComponentSymbol built-in glyphs", () => {
     );
     // The value is the in-box glyph label (upright, filled — not a haloed caption).
     const inBox = screen.getByText("-20 dB");
-    expect(inBox).toHaveAttribute("fill", "#1a1d27");
+    expect(inBox).toHaveAttribute("fill", diagramPalette.ink);
     expect(inBox.getAttribute("class") ?? "").not.toContain("stroke-surface");
     // No ✕ crossing lines remain inside the box.
     const diagonals = [...container.querySelectorAll("line")].filter((l) => {

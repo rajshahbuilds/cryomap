@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import type { DiagramTheme } from "@/lib/hooks/useDiagramTheme";
 import type { CanvasController } from "@/lib/hooks/useCanvas";
 import type { Point } from "@/lib/diagram/camera";
 import { GRID_SIZE, LOGICAL_HEIGHT, LOGICAL_WIDTH } from "@/lib/diagram/camera";
@@ -8,6 +9,7 @@ import { GRID_SIZE, LOGICAL_HEIGHT, LOGICAL_WIDTH } from "@/lib/diagram/camera";
 interface CanvasProps {
   /** Pan/zoom controller from `useCanvas` (lifted so chrome can read zoom). */
   controller: CanvasController;
+  theme?: DiagramTheme;
   /** Logical size of the drawable paper + grid. Defaults to the max space. */
   width?: number;
   height?: number;
@@ -32,6 +34,7 @@ interface CanvasProps {
  */
 export function Canvas({
   controller,
+  theme = "light",
   width = LOGICAL_WIDTH,
   height = LOGICAL_HEIGHT,
   topInset = 0,
@@ -45,6 +48,7 @@ export function Canvas({
     <svg
       ref={ref}
       role="presentation"
+      data-diagram-theme={theme}
       data-top-inset={topInset}
       viewBox={viewBoxString}
       preserveAspectRatio="xMidYMid meet"
@@ -70,7 +74,13 @@ export function Canvas({
           height={GRID_SIZE}
           patternUnits="userSpaceOnUse"
         >
-          <circle cx={0} cy={0} r={1.6} className="fill-muted" opacity={0.5} />
+          <circle
+            cx={0}
+            cy={0}
+            r={1.6}
+            fill="var(--diagram-grid, var(--color-muted))"
+            opacity={0.5}
+          />
         </pattern>
       </defs>
 

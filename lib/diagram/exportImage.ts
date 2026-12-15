@@ -39,6 +39,7 @@ const STYLE_PROPS = [
   "font-style",
   "text-anchor",
   "dominant-baseline",
+  "paint-order",
   "letter-spacing",
   "visibility",
 ] as const;
@@ -71,7 +72,6 @@ export function serializeDiagram(svg: SVGSVGElement, size: Size): string {
   clone
     .querySelectorAll("[data-editor-only]")
     .forEach((element) => element.remove());
-  clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
   clone.setAttribute(
     "viewBox",
     `0 ${-topInset} ${size.width} ${size.height + topInset}`,
@@ -83,12 +83,15 @@ export function serializeDiagram(svg: SVGSVGElement, size: Size): string {
   return new XMLSerializer().serializeToString(clone);
 }
 
-/** Rasterize the whole diagram to a white-backed canvas at 2× resolution. */
+/** Rasterize the whole diagram at 2× resolution using the canvas palette. */
 async function captureCanvas(
   svg: SVGSVGElement,
   size: Size,
 ): Promise<HTMLCanvasElement> {
   const height = size.height + (Number(svg.dataset.topInset) || 0);
+  const paper = getComputedStyle(svg)
+    .getPropertyValue("--color-surface")
+    .trim();
   const svgString = serializeDiagram(svg, size);
   const url = URL.createObjectURL(
     new Blob([svgString], { type: "image/svg+xml;charset=utf-8" }),
@@ -108,7 +111,7 @@ async function captureCanvas(
     canvas.height = Math.round(height * PIXEL_RATIO);
     const ctx = canvas.getContext("2d");
     if (!ctx) throw new Error("Could not render the diagram.");
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = paper || "#ffffff";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
     return canvas;

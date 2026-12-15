@@ -41,14 +41,16 @@ hardware changes.
   demo includes the same custom-part editor, with temporary definitions and wiring.
  - **Versioning**: snapshot a diagram with a commit message and browse history.
  - **Collaboration**: labs work together in shared workspaces with roles.
- - **Export**: PNG/PDF of a diagram for notebooks and papers.
+ - **Diagram dark mode** remembers your browser preference across the editor,
+   playground, and version history.
+ - **Export**: PNG/PDF in the active diagram theme for notebooks and papers.
 
 All examples and seed data in this repository are synthetic.
 
 ## Tech stack
 
 Next.js 16 (App Router, TypeScript) · React 19 · Supabase (Postgres + Google
-OAuth via `@supabase/ssr`, PKCE) · Tailwind v4 (light theme) · SVG canvas ·
+OAuth via `@supabase/ssr`, PKCE) · Tailwind v4 · SVG canvas ·
 pnpm 11. Deployable to any Next.js host; the official instance runs on Vercel.
 
 ## Quick start (local development)
