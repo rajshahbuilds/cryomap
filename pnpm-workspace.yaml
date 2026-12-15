@@ -15,12 +15,11 @@ minimumReleaseAgeExclude:
   - "@next/swc-win32-x64-msvc@16.4.2"
   - eslint-config-next@16.4.2
   - next@16.4.2
-  - dompurify@3.4.17
   - browserslist@4.29.3
   - source-map-js@1.2.2
   - baseline-browser-mapping@2.11.29
 overrides:
-  dompurify: ">=3.4.16"
+  dompurify: "^3.5.0"
   browserslist: ">=4.29.3"
   source-map-js: ">=1.2.2"
   baseline-browser-mapping: ">=2.11.29"
