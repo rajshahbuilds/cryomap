@@ -32,6 +32,8 @@ import {
   type CustomDefFormValues,
 } from "@/lib/diagram/customDef";
 import { Canvas } from "./Canvas";
+import { useDiagramTheme } from "@/lib/hooks/useDiagramTheme";
+import { diagramPalette } from "@/lib/diagram/palette";
 import { AnnotationLayer } from "./AnnotationLayer";
 import { ComponentPalette, type PaletteSelection } from "./ComponentPalette";
 import { ComponentSymbol, ComponentCaption } from "./ComponentSymbol";
@@ -200,6 +202,7 @@ export function DiagramEditor({
    * read-only editor and can't check out. */
   canEditRole?: boolean;
 }) {
+  const { theme, toggleTheme } = useDiagramTheme();
   const sheetTabs = useSheets();
   const {
     status,
@@ -1417,6 +1420,8 @@ export function DiagramEditor({
         onZoomIn={canvas.zoomIn}
         onZoomOut={canvas.zoomOut}
         onZoomReset={canvas.resetView}
+        darkDiagram={theme === "dark"}
+        onToggleDiagramTheme={toggleTheme}
         showExport
         onExport={handleExport}
         exporting={exporting}
@@ -1584,6 +1589,7 @@ export function DiagramEditor({
           ) : (
             <>
               <Canvas
+                theme={theme}
                 topInset={view?.lines.length ? LINE_ENDPOINT_HEADER : 0}
                 controller={canvas}
                 width={bounds?.width}
@@ -1649,7 +1655,7 @@ export function DiagramEditor({
                     y1={resizePreview.bottom}
                     x2={bounds?.width ?? 4000}
                     y2={resizePreview.bottom}
-                    stroke="#2563eb"
+                    stroke={diagramPalette.accent}
                     strokeWidth={2}
                     strokeDasharray="6 4"
                     pointerEvents="none"
@@ -1661,7 +1667,7 @@ export function DiagramEditor({
                     y1={0}
                     x2={lineMovePreview.x}
                     y2={stagesHeight(view.stages) || bounds?.height || 3000}
-                    stroke="#2563eb"
+                    stroke={diagramPalette.accent}
                     strokeWidth={2}
                     strokeDasharray="6 4"
                     pointerEvents="none"
@@ -1720,7 +1726,7 @@ export function DiagramEditor({
                         cy={y}
                         r={26}
                         fill="none"
-                        stroke="#2563eb"
+                        stroke={diagramPalette.accent}
                         strokeWidth={2}
                         strokeDasharray="4 3"
                       />
@@ -1752,8 +1758,8 @@ export function DiagramEditor({
                               data-testid={`port-${component.id}-${anchor.port.side}-${anchor.port.index}`}
                               role="button"
                               aria-label={`Connect ${component.label || component.component_type} ${anchor.port.side} ${anchor.port.index + 1}`}
-                              fill="#ffffff"
-                              stroke="#2563eb"
+                              fill={diagramPalette.paper}
+                              stroke={diagramPalette.accent}
                               strokeWidth={1.5}
                               style={{ cursor: "crosshair" }}
                               onPointerDown={(e) => startConnect(e, anchor)}
@@ -1777,7 +1783,11 @@ export function DiagramEditor({
                             cy={movePreview.y}
                             r={26}
                             fill="none"
-                            stroke={movePreview.valid ? "#2563eb" : "#dc2626"}
+                            stroke={
+                              movePreview.valid
+                                ? diagramPalette.accent
+                                : diagramPalette.broken
+                            }
                             strokeWidth={2}
                             strokeDasharray="4 3"
                           />
@@ -1800,7 +1810,11 @@ export function DiagramEditor({
                       cy={ghost.y}
                       r={24}
                       fill="none"
-                      stroke={ghost.allowed ? "#16a34a" : "#dc2626"}
+                      stroke={
+                        ghost.allowed
+                          ? diagramPalette.working
+                          : diagramPalette.broken
+                      }
                       strokeWidth={2}
                       strokeDasharray="5 3"
                     />
@@ -1864,7 +1878,7 @@ export function DiagramEditor({
                     y1={connecting.from.point.y}
                     x2={connecting.cursor.x}
                     y2={connecting.cursor.y}
-                    stroke="#2563eb"
+                    stroke={diagramPalette.accent}
                     strokeWidth={2}
                     strokeDasharray="6 4"
                     strokeLinecap="round"

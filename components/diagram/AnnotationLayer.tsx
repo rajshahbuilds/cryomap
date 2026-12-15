@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { Annotation } from "@/lib/types";
+import { diagramPalette } from "@/lib/diagram/palette";
 
 interface AnnotationLayerProps {
   annotations: Annotation[];
@@ -91,7 +92,9 @@ function NoteEditor({
           lineHeight: `${LINE_HEIGHT}px`,
           padding: PADDING,
           resize: "none",
-          outline: "2px solid #2563eb",
+          outline: `2px solid ${diagramPalette.accent}`,
+          backgroundColor: diagramPalette.paper,
+          color: diagramPalette.ink,
           borderRadius: 4,
           border: "none",
         }}

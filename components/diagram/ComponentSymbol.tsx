@@ -21,6 +21,7 @@ import {
 } from "@/lib/diagram/componentGeometry";
 import { COMPONENT_LIBRARY } from "@/lib/constants/componentLibrary";
 import { SYMBOL_GLYPHS } from "./symbolGlyphs";
+import { diagramPalette } from "@/lib/diagram/palette";
 
 /**
  * The caption's primary line: the instance label, falling back to a built-in's
@@ -126,8 +127,8 @@ function CustomGlyph({ size }: { size: Size }) {
       width={size.width}
       height={size.height}
       rx={6}
-      fill="#ffffff"
-      stroke="#1a1d27"
+      fill={diagramPalette.paper}
+      stroke={diagramPalette.ink}
       strokeWidth={2}
     />
   );
@@ -169,7 +170,7 @@ function CustomLabel({
       dominantBaseline="central"
       fontSize={BOX_LABEL_FONT}
       fontWeight={600}
-      fill="#1a1d27"
+      fill={diagramPalette.ink}
       stroke="none"
     >
       {fitBoxLabel(label, size.width)}
@@ -256,7 +257,7 @@ function NamedCustomLabels({
           dominantBaseline="central"
           fontSize={fontSize}
           fontWeight={500}
-          fill="#1a1d27"
+          fill={diagramPalette.ink}
           stroke="none"
           pointerEvents="none"
         >
@@ -294,7 +295,7 @@ function PortLeads({ ports, lead }: { ports: PlacedPort[]; lead: number }) {
             y1={base.y}
             x2={p.x}
             y2={p.y}
-            stroke="#1a1d27"
+            stroke={diagramPalette.ink}
             strokeWidth={2}
             strokeLinecap="round"
           />
@@ -383,7 +384,7 @@ export function ComponentSymbol({
             cx={p.x}
             cy={p.y}
             r={3}
-            fill="#1a1d27"
+            fill={diagramPalette.ink}
           />
         ))}
       </g>

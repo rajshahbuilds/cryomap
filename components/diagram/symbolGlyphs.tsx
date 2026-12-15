@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { BuiltInComponentType } from "@/lib/types";
+import { diagramPalette } from "@/lib/diagram/palette";
 
 /**
  * SVG glyphs for the built-in component types, each drawn in origin-centered
@@ -26,14 +27,14 @@ export type GlyphContext = {
 export type Glyph = (size: GlyphSize, ctx?: GlyphContext) => GlyphParts;
 
 const STROKE = {
-  stroke: "#1a1d27",
+  stroke: diagramPalette.ink,
   strokeWidth: 2,
   fill: "none",
   strokeLinecap: "round",
   strokeLinejoin: "round",
 } as const;
 
-const FILLED = { ...STROKE, fill: "#ffffff" } as const;
+const FILLED = { ...STROKE, fill: diagramPalette.paper } as const;
 
 /** Horizontal lead stubs from the left/right edges to the body. */
 function LeadsLR({ hw, bodyHW }: { hw: number; bodyHW: number }) {
@@ -151,7 +152,7 @@ function GlyphLabel({ text }: { text: string }) {
       dominantBaseline="central"
       fontSize={13}
       fontWeight={700}
-      fill="#1a1d27"
+      fill={diagramPalette.ink}
       stroke="none"
     >
       {text}
@@ -257,7 +258,7 @@ export const SYMBOL_GLYPHS: Record<BuiltInComponentType, Glyph> = {
               Extend the tip along that tangent for a continuous join. */}
           <path
             d={`M ${-arrowR} ${-arrowR * 0.42} L ${-arrowR * 1.32} 0 L ${-arrowR * 0.68} 0 Z`}
-            fill="#1a1d27"
+            fill={diagramPalette.ink}
           />
         </>
       ),
@@ -337,7 +338,9 @@ export const SYMBOL_GLYPHS: Record<BuiltInComponentType, Glyph> = {
           <circle cx={0} cy={0} r={r} {...FILLED} />
         </>
       ),
-      icon: <circle cx={0} cy={0} r={2.5} fill="#1a1d27" stroke="none" />,
+      icon: (
+        <circle cx={0} cy={0} r={2.5} fill={diagramPalette.ink} stroke="none" />
+      ),
     };
   },
 
@@ -351,7 +354,13 @@ export const SYMBOL_GLYPHS: Record<BuiltInComponentType, Glyph> = {
         <>
           <line x1={4} y1={top} x2={4} y2={bulbY - 6} {...STROKE} />
           <circle cx={4} cy={bulbY} r={6} {...FILLED} />
-          <circle cx={4} cy={bulbY} r={2.5} fill="#1a1d27" stroke="none" />
+          <circle
+            cx={4}
+            cy={bulbY}
+            r={2.5}
+            fill={diagramPalette.ink}
+            stroke="none"
+          />
         </>
       ),
     };
@@ -522,7 +531,13 @@ export const SYMBOL_GLYPHS: Record<BuiltInComponentType, Glyph> = {
           <line x1={bw} y1={y1} x2={hw} y2={y1} {...STROKE} />
           <line x1={0} y1={bh} x2={0} y2={hh} {...STROKE} />
           {/* SPDT: common pivot, arm thrown to the upper contact. */}
-          <circle cx={pivotX} cy={0} r={2.5} fill="#1a1d27" stroke="none" />
+          <circle
+            cx={pivotX}
+            cy={0}
+            r={2.5}
+            fill={diagramPalette.ink}
+            stroke="none"
+          />
           <line x1={pivotX} y1={0} x2={bw - 6} y2={y0} {...STROKE} />
           <circle cx={bw - 6} cy={y1} r={2.5} {...FILLED} />
         </>
@@ -564,7 +579,7 @@ export const SYMBOL_GLYPHS: Record<BuiltInComponentType, Glyph> = {
           <line x1={capX + 3} y1={-8} x2={capX + 3} y2={8} {...STROKE} />
           <line x1={capX + 3} y1={0} x2={hw} y2={0} {...STROKE} />
           {/* DC arm down through an inductor. */}
-          <circle cx={0} cy={0} r={2} fill="#1a1d27" stroke="none" />
+          <circle cx={0} cy={0} r={2} fill={diagramPalette.ink} stroke="none" />
           <path d={`M 0 6 q 7 6 0 12 q -7 6 0 12`} {...STROKE} />
           <line x1={0} y1={hh - 6} x2={0} y2={hh} {...STROKE} />
         </>
@@ -579,7 +594,7 @@ export const SYMBOL_GLYPHS: Record<BuiltInComponentType, Glyph> = {
     frame: (
       <>
         <line x1={-w / 2} y1={0} x2={-6} y2={0} {...STROKE} />
-        <rect x={-6} y={-6} width={12} height={12} fill="#1a1d27" />
+        <rect x={-6} y={-6} width={12} height={12} fill={diagramPalette.ink} />
       </>
     ),
     icon: null,
@@ -605,7 +620,7 @@ export const SYMBOL_GLYPHS: Record<BuiltInComponentType, Glyph> = {
       icon: line ? (
         <GlyphLabel text={line} />
       ) : (
-        <g stroke="#1a1d27" strokeWidth={1.6} strokeLinecap="round">
+        <g stroke={diagramPalette.ink} strokeWidth={1.6} strokeLinecap="round">
           <line x1={-6} y1={0} x2={6} y2={0} />
           <line x1={-6} y1={0} x2={6} y2={0} transform="rotate(60)" />
           <line x1={-6} y1={0} x2={6} y2={0} transform="rotate(120)" />

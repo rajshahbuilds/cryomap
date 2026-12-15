@@ -42,6 +42,9 @@ import { COMPONENT_LIBRARY } from "@/lib/constants/componentLibrary";
 import { useCanvas } from "@/lib/hooks/useCanvas";
 import { zoomPercent } from "@/lib/diagram/status";
 import { Canvas } from "./Canvas";
+import { DiagramThemeToggle } from "./DiagramThemeToggle";
+import { useDiagramTheme } from "@/lib/hooks/useDiagramTheme";
+import { diagramPalette } from "@/lib/diagram/palette";
 import { ComponentCaption, ComponentSymbol } from "./ComponentSymbol";
 import { ComponentPalette, type PaletteSelection } from "./ComponentPalette";
 import { CustomComponentModal } from "./CustomComponentModal";
@@ -147,6 +150,7 @@ function selectionFor(component: Component): PaletteSelection {
 }
 
 export function DemoDiagramEditor() {
+  const { theme, toggleTheme } = useDiagramTheme();
   const toast = useToast();
   const [customModal, setCustomModal] = useState<
     { mode: "create" } | { mode: "edit"; def: CustomComponentDef } | null
@@ -774,6 +778,7 @@ export function DemoDiagramEditor() {
               +
             </button>
           </div>
+          <DiagramThemeToggle dark={theme === "dark"} onToggle={toggleTheme} />
           <button
             type="button"
             onClick={reset}
@@ -870,6 +875,7 @@ export function DemoDiagramEditor() {
         />
         <div className="relative min-w-0 flex-1 bg-background">
           <Canvas
+            theme={theme}
             topInset={view.lines.length ? LINE_ENDPOINT_HEADER : 0}
             controller={canvas}
             width={bounds.width}
@@ -892,7 +898,7 @@ export function DemoDiagramEditor() {
                 y1={resizePreview}
                 x2={bounds.width}
                 y2={resizePreview}
-                stroke="#2563eb"
+                stroke={diagramPalette.accent}
                 strokeWidth={2}
                 strokeDasharray="6 4"
                 pointerEvents="none"
@@ -988,7 +994,7 @@ export function DemoDiagramEditor() {
                       height={box.height + 14}
                       rx={8}
                       fill="none"
-                      stroke="#2563eb"
+                      stroke={diagramPalette.accent}
                       strokeWidth={2}
                       strokeDasharray="6 4"
                       pointerEvents="none"
@@ -1038,8 +1044,8 @@ export function DemoDiagramEditor() {
                             cx={anchor.point.x}
                             cy={anchor.point.y}
                             r={6}
-                            fill="#ffffff"
-                            stroke="#2563eb"
+                            fill={diagramPalette.paper}
+                            stroke={diagramPalette.accent}
                             strokeWidth={1.5}
                             style={{ cursor: "crosshair" }}
                             onPointerDown={(event) => {
@@ -1073,7 +1079,7 @@ export function DemoDiagramEditor() {
                 y1={connecting.from.point.y}
                 x2={connecting.cursor.x}
                 y2={connecting.cursor.y}
-                stroke="#2563eb"
+                stroke={diagramPalette.accent}
                 strokeWidth={2}
                 strokeDasharray="6 4"
                 pointerEvents="none"

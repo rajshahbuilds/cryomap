@@ -7,9 +7,10 @@ import {
 } from "@/lib/diagram/wireAppearance";
 import type { Point } from "@/lib/diagram/camera";
 import { wirePath, type Wire } from "@/lib/diagram/wires";
+import { diagramPalette } from "@/lib/diagram/palette";
 
 /** Colour of wires and their junction dots. */
-const WIRE_STROKE = "#1a1d27";
+const WIRE_STROKE = diagramPalette.ink;
 
 export type WireVariant = "implicit" | "explicit";
 
@@ -100,7 +101,7 @@ export function WireSegment({
         <path
           d={d}
           fill="none"
-          stroke="#2563eb"
+          stroke={diagramPalette.accent}
           strokeWidth={
             construction === "unspecified" ? 6 : appearance.width + 5
           }
@@ -114,8 +115,8 @@ export function WireSegment({
             <path
               key={i}
               d={stroke.d}
-              fill={stroke.fill ? "#ffffff" : "none"}
-              stroke={stroke.background ? "#ffffff" : style.stroke}
+              fill={stroke.fill ? diagramPalette.paper : "none"}
+              stroke={stroke.background ? diagramPalette.paper : style.stroke}
               strokeWidth={stroke.width}
               strokeLinecap="round"
               strokeLinejoin={
@@ -133,7 +134,7 @@ export function WireSegment({
           textAnchor={labelPoint.vertical ? "start" : "middle"}
           fontSize={11}
           fill={style.stroke}
-          stroke="#ffffff"
+          stroke={diagramPalette.paper}
           strokeWidth={4}
           paintOrder="stroke"
           strokeLinejoin="round"

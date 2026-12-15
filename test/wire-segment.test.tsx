@@ -6,6 +6,7 @@ import {
   wireAppearance,
 } from "@/lib/diagram/wireAppearance";
 import type { Wire } from "@/lib/diagram/wires";
+import { diagramPalette } from "@/lib/diagram/palette";
 
 describe("WireSegment", () => {
   it("renders a path along the two points", () => {
@@ -19,7 +20,7 @@ describe("WireSegment", () => {
     expect(path?.getAttribute("stroke-dasharray")).toBeNull();
   });
 
-  it("renders explicit segments as a solid black line", () => {
+  it("renders explicit segments as a solid line in the diagram foreground", () => {
     const { container } = renderWithProviders(
       <svg>
         <WireSegment
@@ -30,7 +31,7 @@ describe("WireSegment", () => {
       </svg>,
     );
     const path = container.querySelector("path");
-    expect(path?.getAttribute("stroke")).toBe("#1a1d27");
+    expect(path?.getAttribute("stroke")).toBe(diagramPalette.ink);
     expect(path?.getAttribute("stroke-dasharray")).toBeNull();
   });
 
@@ -139,7 +140,9 @@ describe("WireSegment", () => {
         </svg>,
       );
       const hit = container.querySelector('path[stroke="transparent"]')!;
-      const highlight = container.querySelector('path[stroke="#2563eb"]')!;
+      const highlight = container.querySelector(
+        `path[stroke="${diagramPalette.accent}"]`,
+      )!;
       const width = wireAppearance(path, construction).width;
       expect(Number(hit.getAttribute("stroke-width"))).toBeGreaterThan(width);
       expect(Number(highlight.getAttribute("stroke-width"))).toBeGreaterThan(

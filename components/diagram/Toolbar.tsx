@@ -1,4 +1,5 @@
 import type { LockState } from "@/lib/locks/state";
+import { DiagramThemeToggle } from "./DiagramThemeToggle";
 
 export type ExportFormat = "png" | "pdf" | "json";
 
@@ -20,6 +21,8 @@ interface ToolbarProps {
   onZoomIn?: () => void;
   onZoomOut?: () => void;
   onZoomReset?: () => void;
+  darkDiagram?: boolean;
+  onToggleDiagramTheme?: () => void;
   /** Show the export menu (PNG / PDF / JSON). Requires `onExport` to render. */
   showExport?: boolean;
   /** Export the diagram in the chosen format. */
@@ -62,6 +65,8 @@ export function Toolbar({
   onZoomIn,
   onZoomOut,
   onZoomReset,
+  darkDiagram = false,
+  onToggleDiagramTheme,
   showExport = false,
   onExport,
   exporting = false,
@@ -184,6 +189,12 @@ export function Toolbar({
               +
             </button>
           </div>
+        ) : null}
+        {onToggleDiagramTheme ? (
+          <DiagramThemeToggle
+            dark={darkDiagram}
+            onToggle={onToggleDiagramTheme}
+          />
         ) : null}
         {onToggleHistory ? (
           <button

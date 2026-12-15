@@ -4,6 +4,7 @@ import { LINE_ENDPOINT_HEADER } from "@/lib/diagram/lineConnections";
 import type { DiagramView } from "@/lib/diagram/assemble";
 import { stagesHeight } from "@/lib/diagram/stages";
 import { useCanvas } from "@/lib/hooks/useCanvas";
+import type { DiagramTheme } from "@/lib/hooks/useDiagramTheme";
 import { Canvas } from "./Canvas";
 import { AnnotationLayer } from "./AnnotationLayer";
 import { ComponentSymbol } from "./ComponentSymbol";
@@ -12,12 +13,19 @@ import { StagesBands } from "./StagesBands";
 import { WireJunctions, WireSegments } from "./WireSegment";
 
 /** Read-only render of an assembled diagram view (live state or a snapshot). */
-export function DiagramCanvas({ view }: { view: DiagramView }) {
+export function DiagramCanvas({
+  view,
+  theme,
+}: {
+  view: DiagramView;
+  theme: DiagramTheme;
+}) {
   const controller = useCanvas({
     topInset: view.lines.length ? LINE_ENDPOINT_HEADER : 0,
   });
   return (
     <Canvas
+      theme={theme}
       topInset={view.lines.length ? LINE_ENDPOINT_HEADER : 0}
       controller={controller}
       background={<StagesBands stages={view.stages} />}

@@ -1,11 +1,8 @@
 @import "tailwindcss";
 
 /*
- * CryoMap design tokens — LIGHT THEME ONLY.
- * (Intentionally overrides the spec's "dark theme throughout" guidance.)
- * These are the single source of truth for colors; components consume the
- * generated semantic utilities (bg-surface, border-border, text-muted,
- * bg-status-broken, …) rather than hardcoding hex values.
+ * CryoMap's default light palette. Semantic utilities use these colors for
+ * surfaces, text, borders, and status indicators.
  */
 @theme {
   /* Surfaces & text */
@@ -30,6 +27,25 @@
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+}
+
+/* Keep the alternate palette within the diagram's SVG and its canvas backdrop. */
+svg[data-diagram-theme="dark"] {
+  --color-background: #111722;
+  --color-surface: #1a2230;
+  --color-border: #3b485c;
+  --color-foreground: #edf2fa;
+  --color-muted: #aab9ce;
+  --color-status-planned: #7da9ff;
+  --color-status-working: #63d691;
+  --color-status-broken: #ff8b90;
+  --diagram-band-alt: #212c3d;
+  --diagram-stage-shading: 84%;
+  --diagram-tinted-stage-muted: var(--color-muted);
+  --diagram-line-lightening: 50%;
+  --diagram-grid: #536177;
+
+  background-color: var(--color-background);
 }
 
 body {
