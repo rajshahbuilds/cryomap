@@ -8,15 +8,15 @@ import { getLineTypeColor } from "@/lib/constants/lineTypes";
 import { COMPONENT_LIBRARY } from "@/lib/constants/componentLibrary";
 import { SYMBOL_GLYPHS } from "./symbolGlyphs";
 import { LINE_ENDPOINT_Y } from "@/lib/diagram/lineConnections";
-
-/** Trunk color for untyped lines. */
-const DEFAULT_LINE_COLOR = "#6b7280";
+import { diagramPalette } from "@/lib/diagram/palette";
 
 /** Width of the invisible grab strip centered on each trunk. */
 const GRAB_WIDTH = 16;
 
 function trunkColor(line: Line): string {
-  return line.line_type ? getLineTypeColor(line.line_type) : DEFAULT_LINE_COLOR;
+  return line.line_type
+    ? `color-mix(in srgb, ${getLineTypeColor(line.line_type)}, ${diagramPalette.ink} var(--diagram-line-lightening, 0%))`
+    : diagramPalette.muted;
 }
 
 interface LineColumnsProps {
@@ -120,7 +120,7 @@ export function LineColumns({
                   cx={x}
                   cy={LINE_ENDPOINT_Y}
                   r={3}
-                  fill="#1a1d27"
+                  fill={diagramPalette.ink}
                   pointerEvents="none"
                 />
               </g>
@@ -133,7 +133,7 @@ export function LineColumns({
                 fontSize={14}
                 fontWeight={600}
                 fill={color}
-                stroke="#ffffff"
+                stroke={diagramPalette.paper}
                 strokeWidth={3}
                 paintOrder="stroke"
                 style={{ cursor: onSelectLine ? "pointer" : undefined }}
@@ -211,7 +211,7 @@ export function LineEndpointCaption({
       fontSize={14}
       fontWeight={600}
       fill={trunkColor(line)}
-      stroke="#ffffff"
+      stroke={diagramPalette.paper}
       strokeWidth={3}
       paintOrder="stroke"
       pointerEvents="none"

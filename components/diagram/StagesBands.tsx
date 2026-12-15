@@ -4,15 +4,16 @@ import { useState } from "react";
 import type { Stage } from "@/lib/types";
 import { LOGICAL_WIDTH } from "@/lib/diagram/camera";
 import { layoutStageBands } from "@/lib/diagram/stages";
-
-/** Subtle alternating band fills for stages without an explicit color. */
-const ALT_FILL = ["#ffffff", "#f7f8fa"];
-
-/** Accent used for the resize affordance (matches the canvas drag preview). */
-const RESIZE_ACCENT = "#2563eb";
+import { diagramPalette } from "@/lib/diagram/palette";
 
 function bandFill(stage: Stage, index: number): string {
-  return stage.color ?? ALT_FILL[index % ALT_FILL.length];
+  if (stage.color) {
+    // Darken saved colors toward the paper while retaining their hue.
+    return `color-mix(in srgb, ${stage.color}, ${diagramPalette.paper} var(--diagram-stage-shading, 0%))`;
+  }
+  return index % 2 === 0
+    ? diagramPalette.paper
+    : "var(--diagram-band-alt, #f7f8fa)";
 }
 
 interface StagesBandsProps {
@@ -46,7 +47,7 @@ export function StagesBands({
             width={width}
             height={height}
             fill={bandFill(stage, index)}
-            stroke="#e2e4e9"
+            stroke={diagramPalette.border}
             strokeWidth={1}
             data-canvas-bg=""
           />
@@ -87,7 +88,7 @@ export function StagesBands({
                       y={divider - 4}
                       width={width}
                       height={8}
-                      fill={RESIZE_ACCENT}
+                      fill={diagramPalette.accent}
                       opacity={0.12}
                       pointerEvents="none"
                     />
@@ -96,7 +97,7 @@ export function StagesBands({
                       y1={divider}
                       x2={width}
                       y2={divider}
-                      stroke={RESIZE_ACCENT}
+                      stroke={diagramPalette.accent}
                       strokeWidth={2}
                       pointerEvents="none"
                     />

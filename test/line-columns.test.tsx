@@ -1,3 +1,4 @@
+import { diagramPalette } from "@/lib/diagram/palette";
 import { describe, it, expect, vi } from "vitest";
 import { fireEvent } from "@testing-library/react";
 import { renderWithProviders, screen } from "./render";
@@ -128,7 +129,10 @@ describe("LineColumns", () => {
         <LineColumns lines={[makeLine({ id: "u", line_type: null })]} />
       </svg>,
     );
-    expect(container.querySelector("text")).toHaveAttribute("fill", "#6b7280");
+    expect(container.querySelector("text")).toHaveAttribute(
+      "fill",
+      diagramPalette.muted,
+    );
   });
 });
 
