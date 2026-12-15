@@ -41,6 +41,7 @@ svg[data-diagram-theme="dark"] {
   --color-status-broken: #ff8b90;
   --diagram-band-alt: #212c3d;
   --diagram-stage-shading: 84%;
+  --diagram-tinted-stage-muted: var(--color-muted);
   --diagram-line-lightening: 50%;
   --diagram-grid: #536177;
 

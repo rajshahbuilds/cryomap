@@ -8,8 +8,8 @@ import { diagramPalette } from "@/lib/diagram/palette";
 
 function bandFill(stage: Stage, index: number): string {
   if (stage.color) {
-    // Darken saved colors toward the paper while retaining their hue.
-    return `color-mix(in srgb, ${stage.color}, ${diagramPalette.paper} var(--diagram-stage-shading, 0%))`;
+    // Treat the saved color as a tint over the active theme’s paper.
+    return `color-mix(in srgb, ${stage.color}, ${diagramPalette.paper} var(--diagram-stage-shading, 76%))`;
   }
   return index % 2 === 0
     ? diagramPalette.paper
@@ -65,7 +65,11 @@ export function StagesBands({
               x={24}
               y={y + height / 2 + 18}
               fontSize={14}
-              className="fill-muted"
+              fill={
+                stage.color
+                  ? "var(--diagram-tinted-stage-muted, #414d5f)"
+                  : diagramPalette.muted
+              }
             >
               {stage.nominal_temp}
             </text>
